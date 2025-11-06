@@ -1,0 +1,5 @@
+body{font-family:Arial; background:#f5f5f5}
+.app{width:720px;margin:24px auto;background:white;padding:16px;border-radius:6px}
+#tasks{list-style:none;padding:0}
+#tasks li{padding:8px;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:center}
+#tasks button{margin-left:auto}

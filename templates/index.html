@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <form action="{{ url_for('add') }}" method="post" class="add-form">
+    <div class="row">
+      <input name="title" placeholder="Título" required>
+      <select name="priority">
+        <option value="1">Alta</option>
+        <option value="2" selected>Normal</option>
+        <option value="3">Baja</option>
+      </select>
+    </div>
+    <div class="row">
+      <input name="due_date" type="datetime-local" placeholder="Fecha límite">
+      <input name="tags" placeholder="etiquetas (separadas por coma)">
+    </div>
+    <div>
+      <textarea name="description" placeholder="Descripción (opcional)"></textarea>
+    </div>
+    <div class="row">
+      <input name="reminder_minutes" type="number" min="0" placeholder="Recordar (min antes)">
+      <button type="submit">Agregar</button>
+    </div>
+  </form>
+
+  <ul class="tasks">
+    {% for t in tasks %}
+      <li class="task {% if t.done %}done{% endif %}">
+        <div class="left">
+          <a class="toggle" href="{{ url_for('toggle', task_id=t.id) }}">{{ '✓' if t.done else '○' }}</a>
+        </div>
+        <div class="main">
+          <div class="title">{{ t.title }}</div>
+          {% if t.description %}<div class="desc">{{ t.description }}</div>{% endif %}
+          <div class="meta">
+            {% if t.due_date %}<span class="due">⏰ {{ t.due_date }}</span>{% endif %}
+            <span class="prio">Prioridad: {{ t.priority }}</span>
+            {% if t.tags %}<span class="tags">Tags: {{ t.tags }}</span>{% endif %}
+          </div>
+        </div>
+        <div class="actions">
+          <a class="edit" href="#">Editar</a>
+          <a class="del" href="{{ url_for('delete', task_id=t.id) }}">Eliminar</a>
+        </div>
+      </li>
+    {% else %}
+      <li class="empty">No hay tareas</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

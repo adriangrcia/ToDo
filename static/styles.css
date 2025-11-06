@@ -1,0 +1,16 @@
+.container { width: 760px; margin: 32px auto; background:#fff; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,.08); border-radius:8px }
+.add-form { display:flex; flex-direction:column; gap:8px; margin-bottom:16px }
+.add-form .row { display:flex; gap:8px }
+.add-form input, .add-form select, .add-form textarea { padding:8px; border:1px solid #ddd; border-radius:4px }
+.add-form textarea { width:100%; min-height:64px }
+.add-form button { padding:8px 14px; background:#2b7cff; color:#fff; border:none; border-radius:4px }
+.tasks { list-style:none; padding:0; margin-top:12px }
+.task { display:flex; gap:12px; align-items:flex-start; padding:12px; border-bottom:1px solid #f0f0f0 }
+.task .left { width:36px; text-align:center }
+.task .main { flex:1 }
+.task .title { font-weight:600 }
+.task .desc { color:#555; margin-top:6px }
+.task .meta { margin-top:8px; color:#666; font-size:13px; display:flex; gap:12px }
+.task .actions { margin-left:12px; display:flex; flex-direction:column; gap:6px }
+.task.done .title { text-decoration:line-through; color:#888 }
+.empty { color:#666; padding:20px; text-align:center }
